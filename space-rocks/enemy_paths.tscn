@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bcs6lwbcf6g6"]
+
+[sub_resource type="Curve2D" id="Curve2D_gxig3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -66, 139, -82, -80, 82, 80, 162, 279, -64, -68, 64, 68, 198, 505, -160, 26, 160, -26, 736, 553, -12, 78, 12, -78, 1048, 335, 116, 0, -116, 0, 690, 71)
+}
+point_count = 6
+
+[sub_resource type="Curve2D" id="Curve2D_emdvi"]
+_data = {
+"points": PackedVector2Array(58, -98, -58, 98, -60, 543, -60, 24, 60, -24, 272, 267, -98, -48, 98, 48, 528, 227, 0, 0, 0, 0, 746, 667)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_sxqqp"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1258, 155, 102, 0, -102, 0, 878, 63, 40, -48, -40, 48, 372, 143, -20, -60, 20, 60, 292, 391, -236, 56, 236, -56, 538, 503, 14, -18, -14, 18, 1084, 701)
+}
+point_count = 6
+
+[sub_resource type="Curve2D" id="Curve2D_i6d2l"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 508, 705, 20, 132, -20, -132, 762, 317, 104, 28, -104, -28, 568, 153, 44, -64, -44, 64, 250, 159, -4, -82, 4, 82, 80, 519, 0, 0, 0, 0, 258, 741)
+}
+point_count = 6
+
+[node name="EnemyPaths" type="Node" unique_id=1020167916]
+
+[node name="Path2D" type="Path2D" parent="." unique_id=893369397]
+curve = SubResource("Curve2D_gxig3")
+
+[node name="Path2D2" type="Path2D" parent="." unique_id=934888383]
+curve = SubResource("Curve2D_emdvi")
+
+[node name="Path2D3" type="Path2D" parent="." unique_id=2105184675]
+curve = SubResource("Curve2D_sxqqp")
+
+[node name="Path2D4" type="Path2D" parent="." unique_id=678839009]
+curve = SubResource("Curve2D_i6d2l")

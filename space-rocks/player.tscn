@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bjxqj08mykhut"]
+
+[ext_resource type="Texture2D" uid="uid://byjlamtq07vga" path="res://assets/player_ship.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dy7scicdpagtv" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://cmqcym7biv1v8" path="res://bullet.tscn" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://djabmbtpxqh5v" path="res://explosion.tscn" id="4_hqtel"]
+[ext_resource type="AudioStream" uid="uid://ckckxicfxlddy" path="res://assets/sounds/explosion.wav" id="5_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://d321t20kol6ry" path="res://assets/sounds/laser.ogg" id="5_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://dx8un04x32e0q" path="res://assets/sounds/engine.ogg" id="6_1jxqw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c2wll"]
+
+[sub_resource type="Curve" id="Curve_efxa6"]
+_data = [Vector2(0.029702969, 0.96467394), 0.0, 0.0, 0, 0, Vector2(1, 0.103260875), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dg77c"]
+offsets = PackedFloat32Array(0, 0.697133)
+colors = PackedColorArray(1, 0.797848, 0.14919, 1, 0.863281, 0.131352, 0.0862415, 1)
+
+[node name="Player" type="RigidBody2D" unique_id=920744079]
+contact_monitor = true
+max_contacts_reported = 1
+linear_damp = 1.0
+angular_damp = 5.0
+script = ExtResource("1_onrkg")
+bullet_scene = ExtResource("2_i3pqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2097884657]
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1125688220]
+scale = Vector2(3.5, 3.5)
+shape = SubResource("CircleShape2D_c2wll")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1470770868]
+position = Vector2(50, 0)
+
+[node name="GunCooldown" type="Timer" parent="." unique_id=1005947991]
+one_shot = true
+autostart = true
+
+[node name="Explosion" parent="." unique_id=885793812 instance=ExtResource("4_hqtel")]
+visible = false
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=1311883094]
+stream = ExtResource("5_1jxqw")
+
+[node name="InvulnerabilityTimer" type="Timer" parent="." unique_id=629020440]
+wait_time = 2.0
+one_shot = true
+
+[node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1401020634]
+stream = ExtResource("5_2hs0m")
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="." unique_id=595959228]
+stream = ExtResource("6_1jxqw")
+
+[node name="Exhaust" type="CPUParticles2D" parent="." unique_id=74539226]
+show_behind_parent = true
+position = Vector2(-28, 0)
+rotation = 3.1415927
+amount = 25
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(1, 5)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 400.0
+scale_amount_max = 8.0
+scale_amount_curve = SubResource("Curve_efxa6")
+color_ramp = SubResource("Gradient_dg77c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="GunCooldown" to="." method="_on_gun_cooldown_timeout"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]

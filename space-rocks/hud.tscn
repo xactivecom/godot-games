@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://da4dg5dy4ro8v"]
+
+[ext_resource type="Script" uid="uid://cdrpp2d1xxc38" path="res://hud.gd" id="1_a2258"]
+[ext_resource type="FontFile" uid="uid://cg8kr11cqrt5s" path="res://assets/kenvector_future_thin.ttf" id="2_1xsix"]
+[ext_resource type="Texture2D" uid="uid://ds8vg4ut76q5j" path="res://assets/shield_gold.png" id="3_61f8s"]
+[ext_resource type="Texture2D" uid="uid://de8w1i6h36eun" path="res://assets/player_small.png" id="3_rftc2"]
+[ext_resource type="Texture2D" uid="uid://0usqikigov8o" path="res://assets/play_button.png" id="4_61f8s"]
+[ext_resource type="Texture2D" uid="uid://bkvghbus453m6" path="res://assets/bar_green_200.png" id="4_g10ll"]
+[ext_resource type="Texture2D" uid="uid://de1g5xta7ti3h" path="res://assets/play_button_h.png" id="5_g10ll"]
+[ext_resource type="Texture2D" uid="uid://bj0d5pmgfherf" path="res://assets/bar_glass_200.png" id="5_gpiub"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1bvp3"]
+font = ExtResource("2_1xsix")
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font = ExtResource("2_1xsix")
+font_size = 64
+
+[node name="HUD" type="CanvasLayer" unique_id=1304800318]
+script = ExtResource("1_a2258")
+
+[node name="Timer" type="Timer" parent="." unique_id=542673774]
+wait_time = 2.0
+one_shot = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1556894052]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1245315728]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1546792218]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+label_settings = SubResource("LabelSettings_1bvp3")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=250040666]
+layout_mode = 2
+texture = ExtResource("3_61f8s")
+stretch_mode = 3
+
+[node name="ShieldBar" type="TextureProgressBar" parent="MarginContainer/HBoxContainer" unique_id=95751325]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.1
+value = 0.8
+texture_over = ExtResource("5_gpiub")
+texture_progress = ExtResource("4_g10ll")
+
+[node name="LivesCounter" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1847742934]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="L1" type="TextureRect" parent="MarginContainer/HBoxContainer/LivesCounter" unique_id=1146890833]
+layout_mode = 2
+texture = ExtResource("3_rftc2")
+stretch_mode = 5
+
+[node name="L2" type="TextureRect" parent="MarginContainer/HBoxContainer/LivesCounter" unique_id=554037113]
+layout_mode = 2
+texture = ExtResource("3_rftc2")
+stretch_mode = 5
+
+[node name="L3" type="TextureRect" parent="MarginContainer/HBoxContainer/LivesCounter" unique_id=1714775242]
+layout_mode = 2
+texture = ExtResource("3_rftc2")
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1389537958]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -13.5
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 100
+
+[node name="Message" type="Label" parent="VBoxContainer" unique_id=1021888111]
+layout_mode = 2
+text = "Space Rocks!"
+label_settings = SubResource("LabelSettings_lquwl")
+horizontal_alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="VBoxContainer" unique_id=734249080]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_61f8s")
+texture_hover = ExtResource("5_g10ll")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

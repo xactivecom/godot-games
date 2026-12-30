@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dacwpsnnrwgv8"]
+
+[ext_resource type="Texture2D" uid="uid://c1sukia6s6faq" path="res://assets/space_background.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://c6nsq8324fyt0" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bqsmu0afa6rv" path="res://rock.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://bjxqj08mykhut" path="res://player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dn5linjaawimb" path="res://enemy.tscn" id="3_kek77"]
+[ext_resource type="PackedScene" uid="uid://da4dg5dy4ro8v" path="res://hud.tscn" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://ckckxicfxlddy" path="res://assets/sounds/explosion.wav" id="6_5vw27"]
+[ext_resource type="AudioStream" uid="uid://q7hmfuheyie6" path="res://assets/sounds/levelup.ogg" id="7_kek77"]
+[ext_resource type="AudioStream" uid="uid://1jfv7jitycu6" path="res://assets/sounds/Funky-Gameplay_Looping.ogg" id="8_4c57u"]
+
+[sub_resource type="Curve2D" id="Curve2D_0xm2m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1152, 0, 0, 0, 0, 0, 1152, 648, 0, 0, 0, 0, 0, 648, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1152, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node2D" unique_id=1016379093]
+process_mode = 3
+script = ExtResource("1_h2yge")
+rock_scene = ExtResource("2_1bvp3")
+enemy_scene = ExtResource("3_kek77")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=803850017]
+position = Vector2(573.99994, 323)
+scale = Vector2(0.6822916, 0.762963)
+texture = ExtResource("1_0xm2m")
+
+[node name="Player" parent="." unique_id=920744079 instance=ExtResource("2_h2yge")]
+position = Vector2(568, 384)
+
+[node name="RockPath" type="Path2D" parent="." unique_id=1762963360]
+curve = SubResource("Curve2D_0xm2m")
+
+[node name="RockSpawn" type="PathFollow2D" parent="RockPath" unique_id=743254200]
+position = Vector2(1152, 0)
+rotation = 1.5707964
+
+[node name="HUD" parent="." unique_id=1304800318 instance=ExtResource("5_lquwl")]
+
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="." unique_id=1457890715]
+stream = ExtResource("6_5vw27")
+
+[node name="LevelupSound" type="AudioStreamPlayer" parent="." unique_id=1134446456]
+stream = ExtResource("7_kek77")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=960886550]
+stream = ExtResource("8_4c57u")
+volume_db = 0.5
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=1307056823]
+one_shot = true
+
+[connection signal="dead" from="Player" to="." method="game_over"]
+[connection signal="lives_changed" from="Player" to="HUD" method="update_lives"]
+[connection signal="shield_changed" from="Player" to="HUD" method="update_shield"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_enemy_timer_timeout"]
