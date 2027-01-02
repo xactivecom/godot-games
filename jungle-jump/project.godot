@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Jungle Jump"
+run/main_scene="uid://c61iqrc7fq3wt"
 config/features=PackedStringArray("4.9", "Forward Plus")
 config/icon="res://icon.svg"
 

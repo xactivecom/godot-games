@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwfudb5u3ijls"]
+
+[ext_resource type="Script" uid="uid://4hj3i6ydvi5m" path="res://levels/level_base.gd" id="1_ep22m"]
+[ext_resource type="TileSet" uid="uid://dhxw3f8l2saqn" path="res://assets/tilesets/tiles_world.tres" id="1_vmt1o"]
+[ext_resource type="TileSet" uid="uid://dn505hopwb4de" path="res://assets/tilesets/tiles_items.tres" id="2_da5si"]
+[ext_resource type="TileSet" uid="uid://blhd0ogpuydej" path="res://assets/tilesets/tiles_spikes.tres" id="3_ep22m"]
+[ext_resource type="PackedScene" uid="uid://bqmcg83s02mvu" path="res://player/player.tscn" id="5_ts4ud"]
+
+[node name="LevelBase" type="Node2D" unique_id=1669597536]
+script = ExtResource("1_ep22m")
+
+[node name="Player" parent="." unique_id=1700847064 instance=ExtResource("5_ts4ud")]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1790270553]
+
+[node name="World" type="TileMapLayer" parent="." unique_id=1544354589]
+tile_set = ExtResource("1_vmt1o")
+
+[node name="Items" type="TileMapLayer" parent="." unique_id=309118540]
+tile_set = ExtResource("2_da5si")
+
+[node name="Danger" type="TileMapLayer" parent="." unique_id=483069185]
+tile_set = ExtResource("3_ep22m")

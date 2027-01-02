@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cyraoi5ke84t8"]
+
+[ext_resource type="Script" uid="uid://lta5k4bwber2" path="res://items/item.gd" id="1_buahv"]
+[ext_resource type="Texture2D" uid="uid://c8h2xsrgnbhxd" path="res://assets/sprites/cherry.png" id="2_k7rtb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+radius = 9.0
+
+[sub_resource type="Animation" id="Animation_cd4ji"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_88lpn"]
+resource_name = "pick"
+length = 1.5999999999999999
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0, 4, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_881i2"]
+_data = {
+&"RESET": SubResource("Animation_cd4ji"),
+&"pick": SubResource("Animation_88lpn")
+}
+
+[node name="Item" type="Area2D" unique_id=810454099]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_buahv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=382363706]
+texture = ExtResource("2_k7rtb")
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=303749809]
+shape = SubResource("CircleShape2D_0xm2m")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2099595119]
+libraries/ = SubResource("AnimationLibrary_881i2")
+autoplay = &"pick"
